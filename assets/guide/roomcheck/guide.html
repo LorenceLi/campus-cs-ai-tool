@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校区重复排课核查 · 使用说明</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff8c42'/><rect x='26' y='24' width='48' height='52' rx='6' fill='white'/><rect x='34' y='36' width='32' height='5' rx='2' fill='%23ff8c42'/><rect x='34' y='47' width='32' height='5' rx='2' fill='%23ffb27a'/><rect x='34' y='58' width='20' height='5' rx='2' fill='%23ffb27a'/></svg>">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --orange:#ff8c42; --orange-deep:#f2731f; --orange-soft:#fff3ea;
+    --ink:#2d3436; --ink-sub:#8d6e63; --line:#f0e2d4;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#fef9f3; line-height:1.7;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(255,126,95,.10) 0, transparent 42%),
+      radial-gradient(circle at 92% 78%, rgba(254,180,123,.12) 0, transparent 42%),
+      radial-gradient(circle at 50% 50%, rgba(255,140,66,.05) 0, transparent 60%);
+  }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 22px 70px; }
+
+  .hero{ text-align:center; padding:58px 20px 34px; }
+  .hero .badge{
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(255,140,66,.14); color:var(--orange-deep);
+    font-size:13px; font-weight:600; padding:6px 16px; border-radius:20px; margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:34px; font-weight:800; letter-spacing:1px; margin-bottom:12px;
+    background:linear-gradient(135deg,#ff7e5f,#feb47b);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero p{ color:var(--ink-sub); font-size:15px; max-width:680px; margin:0 auto; }
+
+  .toc{
+    background:#fff; border-radius:18px; padding:22px 26px; margin:8px 0 34px;
+    box-shadow:0 4px 20px rgba(0,0,0,.05); border:1px solid var(--line);
+  }
+  .toc h3{ font-size:15px; color:var(--orange-deep); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .toc ol{ list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:10px 22px; counter-reset:toc; }
+  .toc li{ counter-increment:toc; }
+  .toc a{
+    display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none;
+    font-size:14.5px; padding:7px 12px; border-radius:10px; transition:all .18s;
+  }
+  .toc a::before{
+    content:counter(toc); flex:none; width:24px; height:24px; border-radius:50%;
+    background:var(--orange-soft); color:var(--orange-deep); font-size:12.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .toc a:hover{ background:var(--orange-soft); color:var(--orange-deep); transform:translateX(3px); }
+
+  .chapter{ margin:46px 0 8px; }
+  .chapter-head{ display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .chapter-num{
+    flex:none; width:46px; height:46px; border-radius:14px; color:#fff; font-weight:800; font-size:19px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(242,115,31,.3);
+  }
+  .chapter-head h2{ font-size:22px; font-weight:800; }
+  .chapter-head .sub{ font-size:13px; color:var(--ink-sub); margin-top:2px; }
+
+  .step{ margin-bottom:30px; scroll-margin-top:24px; }
+  .step-title{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .step-no{
+    flex:none; width:32px; height:32px; border-radius:50%; font-size:14px; font-weight:800; color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-deep));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step-title h3{ font-size:17px; font-weight:700; }
+  .step-desc{ font-size:14.5px; color:#5d5148; margin:0 0 12px 44px; }
+  .shot{
+    background:#fff; border-radius:14px; padding:10px; border:1px solid var(--line);
+    box-shadow:0 6px 22px rgba(0,0,0,.07); margin-left:44px;
+  }
+  .shot img{
+    display:block; width:100%; border-radius:9px; cursor:zoom-in; border:1px solid #f3ece5;
+  }
+  .note{
+    margin:10px 0 0 44px; font-size:13.5px; color:#8a5a2b; background:#fff6ec;
+    border-left:3px solid var(--orange); border-radius:0 10px 10px 0; padding:10px 15px;
+  }
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(30,20,12,.86); z-index:99;
+    display:none; align-items:center; justify-content:center; padding:34px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:100%; border-radius:10px; box-shadow:0 12px 50px rgba(0,0,0,.5); }
+  .lightbox .close{
+    position:absolute; top:20px; right:26px; width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.16); color:#fff; border:none; font-size:22px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox .close:hover{ background:rgba(255,255,255,.3); }
+
+  footer{ text-align:center; color:var(--ink-sub); font-size:13px; margin-top:50px; padding-top:26px; border-top:1px solid var(--line); }
+
+  @media (max-width:680px){
+    .hero h1{ font-size:27px; }
+    .toc ol{ grid-template-columns:1fr; }
+    .chapter-head h2{ font-size:19px; }
+    .step-desc, .shot, .note{ margin-left:0; }
+    .step-title{ gap:10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">图文使用说明 · 零基础分步指引</span>
+    <h1>校区重复排课核查</h1>
+    <p>上传班级课次汇总，自动识别教室重复、教师跨教室、同课跨教室等冲突，结果可导出 Excel。下面带您完整走一遍操作流程。</p>
+  </header>
+
+  <nav class="toc">
+    <h3>本说明目录</h3>
+    <ol>
+      <li><a href="#ch1">登录 ERP 进入考勤管理</a></li>
+      <li><a href="#ch2">打开班级课次汇总</a></li>
+      <li><a href="#ch3">筛选校区与时间查询</a></li>
+      <li><a href="#ch4">导出所需文件</a></li>
+      <li><a href="#ch5">将文件导入工具</a></li>
+      <li><a href="#ch6">开始筛查并导出</a></li>
+    </ol>
+  </nav>
+
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <div class="chapter-num">1</div>
+      <div><h2>登录 ERP 进入考勤管理</h2><div class="sub">第一步：登录系统</div></div>
+    </div>
+    <div class="step">
+      <div class="step-title"><span class="step-no">1</span><h3>登录 ERP 系统，选择「考勤管理」</h3></div>
+      <p class="step-desc">在浏览器打开 ERP 系统并登录，点击顶部导航栏中的「考勤管理」，进入考勤管理页面。</p>
+      <div class="shot"><img src="roomcheck-01.jpg" alt="ERP系统页面" loading="lazy"></div>
+      <div class="shot"><img src="roomcheck-02.jpg" alt="进入考勤管理" loading="lazy"></div>
+      <div class="shot"><img src="roomcheck-03.jpg" alt="考勤管理页面" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <div class="chapter-num">2</div>
+      <div><h2>打开班级课次汇总</h2><div class="sub">第二步：进入查询入口</div></div>
+    </div>
+    <div class="step">
+      <div class="step-title"><span class="step-no">2</span><h3>点击「考勤查询」，再点击「班级课次汇总」</h3></div>
+      <p class="step-desc">点击左侧菜单「考勤查询」展开子项，再选择「班级课次汇总」，进入数据查询页面。</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <div class="chapter-num">3</div>
+      <div><h2>筛选校区与时间查询</h2><div class="sub">第三步：设置筛选条件</div></div>
+    </div>
+    <div class="step">
+      <div class="step-title"><span class="step-no">3</span><h3>筛选校区与时间后查询</h3></div>
+      <p class="step-desc">在「校区」选择需要核查的校区，在「时间」中填写统计的起止日期，然后点击「查询」，下方会列出该校区在时间范围内的班级课次。</p>
+      <div class="shot"><img src="roomcheck-04.jpg" alt="筛选校区与时间查询" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch4">
+    <div class="chapter-head">
+      <div class="chapter-num">4</div>
+      <div><h2>导出所需文件</h2><div class="sub">第四步：下载文件</div></div>
+    </div>
+    <div class="step">
+      <div class="step-title"><span class="step-no">4</span><h3>点击「导出」获得所需文件</h3></div>
+      <p class="step-desc">确认查询结果无误后点击「导出」，浏览器即会下载班级课次汇总文件，这就是工具所需的输入文件，无需再做修改。</p>
+      <div class="shot"><img src="roomcheck-05.jpg" alt="导出所需文件" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch5">
+    <div class="chapter-head">
+      <div class="chapter-num">5</div>
+      <div><h2>将文件导入工具</h2><div class="sub">第五步：上传文件</div></div>
+    </div>
+    <div class="step">
+      <div class="step-title"><span class="step-no">5</span><h3>将文件导入工具</h3></div>
+      <p class="step-desc">打开「校区重复排课核查」工具，把刚导出的文件上传到工具中，系统会自动识别记录条数、课程数、教室数与校区数。</p>
+      <div class="shot"><img src="roomcheck-06.jpg" alt="工具识别结果界面" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch6">
+    <div class="chapter-head">
+      <div class="chapter-num">6</div>
+      <div><h2>开始筛查并导出</h2><div class="sub">第六步：一键核查冲突</div></div>
+    </div>
+    <div class="step">
+      <div class="step-title"><span class="step-no">6</span><h3>点击「开始筛查」</h3></div>
+      <p class="step-desc">点击「开始筛查」，工具会自动分类统计教室重复、重复登记、教师跨教室、同课跨教室及正常时段，并在下方列出冲突明细，支持将筛查结果导出为 Excel 表格。</p>
+      <div class="note">请重点核对标注为“教室重复 R”的记录，确认是否为同一教室在同一时段被重复占用，再联系相关教师调整排课。</div>
+    </div>
+  </section>
+
+  <footer>
+    校区重复排课核查 · 图文使用说明<br>
+    如操作中遇到问题，可对照本说明检查班级课次汇总是否导出正确、文件是否成功导入工具。
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="关闭">&times;</button>
+  <img id="lbImg" src="" alt="放大查看">
+</div>
+
+<script>
+  (function(){
+    var box=document.getElementById('lightbox'),
+        img=document.getElementById('lbImg'),
+        close=document.getElementById('lbClose');
+    document.querySelectorAll('.shot img').forEach(function(pic){
+      pic.addEventListener('click',function(){
+        img.src=pic.src; box.classList.add('open');
+      });
+    });
+    function hide(){ box.classList.remove('open'); img.src=''; }
+    close.addEventListener('click',hide);
+    box.addEventListener('click',function(e){ if(e.target===box) hide(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+  })();
+</script>
+</body>
+</html>
