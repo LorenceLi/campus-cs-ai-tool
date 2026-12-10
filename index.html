@@ -519,6 +519,66 @@
     .tpl-tag { display: none; }
     .tpl-file { font-size: 13px; }
   }
+
+  /* ===================== 加载进度遮罩 ===================== */
+  #loadingOverlay {
+    display: none; position: fixed; inset: 0; z-index: 400;
+    background: rgba(45,30,15,0.42);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  #loadingOverlay.active { display: flex; }
+  .loading-card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 20px;
+    padding: 28px 26px 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: modalIn 0.22s ease;
+  }
+  .loading-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .loading-spin {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%;
+    border: 3.5px solid #ffe0cc; border-top-color: #f2731f;
+    animation: lcSpin 0.8s linear infinite;
+  }
+  @keyframes lcSpin { to { transform: rotate(360deg); } }
+  .loading-head .lt-title { font-size: 16px; font-weight: 800; color: #2d3436; }
+  .loading-head .lt-sub { font-size: 12px; color: #b2bec3; margin-top: 2px; }
+
+  .lc-percent-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .lc-percent { font-size: 22px; font-weight: 800; color: #f2731f; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .lc-status { font-size: 12.5px; color: #636e72; text-align: right; }
+
+  .lc-bar { height: 10px; border-radius: 6px; background: #fff0e0; overflow: hidden; }
+  .lc-bar-fill {
+    height: 100%; width: 0%; border-radius: 6px;
+    background: linear-gradient(90deg,#ff8c42,#f2731f);
+    transition: width 0.35s ease; position: relative; overflow: hidden;
+  }
+  .lc-bar-fill::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.35) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.35) 75%, transparent 75%);
+    background-size: 20px 20px; animation: lcStripe 0.7s linear infinite;
+  }
+  @keyframes lcStripe { from { background-position: 0 0; } to { background-position: 20px 0; } }
+
+  .lc-steps { margin-top: 18px; display: flex; flex-direction: column; gap: 9px; }
+  .lc-step { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #b2bec3; }
+  .lc-dot { width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .lc-step.wait .lc-dot { background: #f1f2f6; color: #b2bec3; }
+  .lc-step.loading .lc-dot { background: #fff3cd; color: #b8860b; }
+  .lc-step.done .lc-dot { background: #d4edda; color: #155724; }
+  .lc-step.loading { color: #856404; }
+  .lc-step.done { color: #2d3436; }
+  .lc-step .lc-mini { margin-left: auto; font-size: 11px; color: #b2bec3; }
+  .lc-step.loading .lc-mini { color: #b8860b; }
+
+  .lc-error { display: none; margin-top: 16px; background: #f8d7da; border-left: 3px solid #e17055; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 12.5px; color: #721c24; line-height: 1.6; word-break: break-all; }
+  #loadingOverlay.errored .lc-error { display: block; }
+  #loadingOverlay.errored .loading-spin { animation: none; border-color: #f5c6cb; border-top-color: #e17055; }
+  .lc-actions { display: none; margin-top: 18px; justify-content: flex-end; gap: 10px; }
+  #loadingOverlay.errored .lc-actions { display: flex; }
+  .lc-btn { padding: 9px 18px; border-radius: 10px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .lc-btn.ghost { background: #fff; color: #636e72; border: 1.5px solid #dfe6e9; }
+  .lc-btn.ghost:hover { background: #f5f6f8; }
 </style>
 </head>
 <body>
@@ -526,7 +586,7 @@
 <div id="homeView">
   <div class="header">
     <h1>校区综合客服 AI 工具</h1>
-    <div class="version">版本：6.0 &nbsp;|&nbsp; 更新时间：2026年12月9日</div>
+    <div class="version">版本：6.5 &nbsp;|&nbsp; 更新时间：2026年12月10日</div>
     <p>一站式整合 · 高效办公 · 点击下方模块进入对应工具</p>
   </div>
   <div class="modules-grid">
@@ -663,71 +723,6 @@
         <span class="tpl-file">📗 <span class="tpl-name">退库贴箱表-模板</span><span class="tpl-tag">教材退库贴箱表制作</span></span>
         <span class="tpl-btn">下载</span>
       </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="changelog-section">
-    <div class="changelog-card collapsed">
-      <div class="changelog-header" onclick="toggleCard(this)">
-        <div class="changelog-icon">📝</div>
-        <div class="changelog-title">更新记录</div>
-        <span class="collapse-hint"></span>
-        <span class="collapse-arrow">▾</span>
-      </div>
-      <div class="changelog-body">
-        <div class="changelog-col update" style="grid-column: 1 / -1;">
-          <h3>更新记录</h3>
-          <div class="version-group">
-            <div class="ver-label ver-new">v6.0 · 2026年12月6日</div>
-            <ol>
-              <li>本次更新重新进行了模块划分，并补足了部分使用说明</li>
-              <li>对加载性能进行了重构：将各工具与离线识别引擎改为按需加载，主页体积大幅减小，打开速度明显提升，同时保持离线可用</li>
-              <li>优化《教材签收表命名》工具：改用英文识别引擎，并采用单行精准识别加宽框二值化兜底的双重策略，提升班号识别准确率</li>
-            </ol>
-          </div>
-          <div class="version-group">
-            <div class="ver-label">v5.5 · 2026年11月4日</div>
-            <ol>
-              <li>增加了《自动制作教材差异表》、《自动制作教材签收表》、《自动制作新生书包领取表》三个工具所需要的空白模板文件</li>
-            </ol>
-          </div>
-          <div class="version-group">
-            <div class="ver-label">v5.0 · 2026年10月23日</div>
-            <ol>
-              <li>新增一键重命名教材签收表功能，支持将扫描为PDF文件的教材签收表导入后自动识别班号重命名</li>
-            </ol>
-          </div>
-          <div class="version-group">
-            <div class="ver-label">v4.5 · 2026年10月10日</div>
-            <ol>
-              <li>优化了voc分析模块，现在不需要对原始表格进行任何数据与格式处理，也可以进行数据分析</li>
-            </ol>
-          </div>
-          <div class="version-group">
-            <div class="ver-label">v4.0 · 2026年9月21日</div>
-            <ol>
-              <li>新增校区排课统计工具，可用于计算校区班课排课时段与班量，方便后续排班</li>
-              <li>对各个工具的使用增加了图文说明，更方便直观</li>
-            </ol>
-          </div>
-          <div class="version-group">
-            <div class="ver-label">v3.0 · 2026年9月17日</div>
-            <ol>
-              <li>本次更新再次简化了操作流程，无需对原始表格进行任何的格式与内容处理，可以直接上传原始表格进行工具使用</li>
-            </ol>
-          </div>
-          <div class="version-group">
-            <div class="ver-label">v2.0 · 2026年9月14日</div>
-            <ol>
-              <li>工具包正式升级为网页，后续所有的功能更新会直接同步，无需再次下载新的工具包</li>
-              <li>整合了之前的四个 AI 工具：《自动制作签收表》、《自动制作差异表》、《自动制作考勤表》、《voc 数据结果分析》</li>
-              <li>《自动制作签收表》新增自动匹配 "备注" 功能，优化了该工具需要上传的《学员明细》格式要求，目前《学员明细》的格式要求为：a 列为 "班号"、b 列为 "学员名"、c 列为 "补课"，若 "补课" 中有学员为调出 / 调入，会自动填写在工具表中的 "备注" 下</li>
-              <li>《自动制作签收表》新增 "封面" 制作功能，直接添加工具包中的 "封面空白模板"，即可自动按照班号制作封面（即可以直接装订在教材打包袋上的封面）</li>
-              <li>新增《自动制作新生书包领取表》，一键自动完成所有新生书包领取表制作，并按照班号进行区分</li>
-            </ol>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -909,6 +904,29 @@
   <iframe id="toolFrame" src="about:blank"></iframe>
 </div>
 
+<!-- 加载进度遮罩 -->
+<div id="loadingOverlay">
+  <div class="loading-card">
+    <div class="loading-head">
+      <div class="loading-spin"></div>
+      <div>
+        <div class="lt-title" id="lcTitle">正在准备工具</div>
+        <div class="lt-sub" id="lcSub">首次加载需要少量时间，请稍候</div>
+      </div>
+    </div>
+    <div class="lc-percent-row">
+      <span class="lc-status" id="lcStatus">正在加载…</span>
+      <span class="lc-percent" id="lcPercent">0%</span>
+    </div>
+    <div class="lc-bar"><div class="lc-bar-fill" id="lcFill"></div></div>
+    <div class="lc-steps" id="lcSteps"></div>
+    <div class="lc-error" id="lcError"></div>
+    <div class="lc-actions">
+      <button class="lc-btn ghost" onclick="LoadingUI.close()">关闭</button>
+    </div>
+  </div>
+</div>
+
 <!-- 使用说明弹窗 -->
 <div class="modal-overlay" id="guideModal" onclick="closeGuide(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
@@ -984,6 +1002,12 @@ var OCR_NEED = {
   attendance: ['core', 'chi', 'eng'],
   rename:     ['core', 'chi', 'eng', 'pdfworker']
 };
+var OCR_LABEL = {
+  core: 'OCR 识别核心',
+  chi: '中文识别语言包',
+  eng: '英文识别语言包',
+  pdfworker: 'PDF 处理组件'
+};
 
 /* ---------- 真实截图版使用说明页面 ---------- */
 var GUIDE_PAGES = {
@@ -1030,19 +1054,127 @@ function ensureOCR(keys) {
   }));
 }
 
+/* ============================================================
+   LoadingUI：按需加载进度可视化（遮罩 + 进度条 + 组件清单）
+   动态 <script> 无法获取字节进度，故采用“已完成组件数 / 总组件数”
+   的确定性进度，配合条纹动画与平滑过渡，诚实反映当前加载阶段。
+   ============================================================ */
+var LoadingUI = (function () {
+  var overlay, elTitle, elSub, elStatus, elPercent, elFill, elSteps, elError;
+  var steps = [], doneCount = 0, active = false, finishTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function stateText(st) {
+    if (st === 'done') return '已完成';
+    if (st === 'loading') return '加载中';
+    return '等待中';
+  }
+  function init() {
+    if (overlay) return;
+    overlay = $('loadingOverlay');
+    elTitle = $('lcTitle'); elSub = $('lcSub');
+    elStatus = $('lcStatus'); elPercent = $('lcPercent');
+    elFill = $('lcFill'); elSteps = $('lcSteps'); elError = $('lcError');
+  }
+  function renderSteps() {
+    elSteps.innerHTML = '';
+    steps.forEach(function (s) {
+      var row = document.createElement('div');
+      row.className = 'lc-step ' + s.state;
+      var dot = document.createElement('span');
+      dot.className = 'lc-dot';
+      dot.textContent = s.state === 'done' ? '✓' : (s.state === 'loading' ? '…' : '');
+      var lab = document.createElement('span');
+      lab.textContent = s.label;
+      var mini = document.createElement('span');
+      mini.className = 'lc-mini';
+      mini.textContent = stateText(s.state);
+      row.appendChild(dot); row.appendChild(lab); row.appendChild(mini);
+      elSteps.appendChild(row);
+      s.row = row; s.dot = dot; s.mini = mini;
+    });
+  }
+  function update() {
+    var total = steps.length;
+    var pct = total ? Math.round(doneCount / total * 100) : 0;
+    elPercent.textContent = pct + '%';
+    elFill.style.width = pct + '%';
+    elStatus.textContent = doneCount >= total
+      ? '加载完成，正在打开…'
+      : '正在加载组件…（' + doneCount + '/' + total + '）';
+  }
+  function begin(title, sub, stepsDef) {
+    init();
+    clearTimeout(finishTimer);
+    overlay.classList.remove('errored');
+    steps = stepsDef.map(function (d) {
+      return { label: d.label, state: d.cached ? 'done' : 'wait' };
+    });
+    doneCount = 0;
+    for (var i = 0; i < steps.length; i++) if (steps[i].state === 'done') doneCount++;
+    elTitle.textContent = title;
+    elSub.textContent = sub;
+    renderSteps();
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    active = true;
+    update();
+  }
+  function setState(index, state) {
+    var s = steps[index];
+    if (!s || s.state === 'done') return;
+    s.state = state;
+    if (s.row) {
+      s.row.className = 'lc-step ' + state;
+      s.dot.textContent = state === 'done' ? '✓' : (state === 'loading' ? '…' : '');
+      s.mini.textContent = stateText(state);
+    }
+    if (state === 'done') { doneCount++; update(); }
+  }
+  function error(err) {
+    init();
+    overlay.classList.add('errored');
+    elError.textContent = '加载失败：' + ((err && err.message) || err) +
+      '。请确认 assets 文件夹完整且未被移动或改名。';
+    elStatus.textContent = '加载未完成';
+    active = false;
+  }
+  function finish(cb) {
+    active = false;
+    finishTimer = setTimeout(function () {
+      overlay.classList.remove('active');
+      if (cb) cb();
+    }, 280);
+  }
+  function close() {
+    clearTimeout(finishTimer);
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    active = false;
+  }
+  return { begin: begin, setState: setState, error: error, finish: finish, close: close };
+})();
+
 var currentToolKey = null;
 var __toolBusy = false;
 
-/* ---------- 打开工具（先按需备 OCR，再加载工具本体） ---------- */
+/* ---------- 打开工具（先按需备 OCR，再加载工具本体，全程显示进度） ---------- */
 function openTool(key) {
   var tool = TOOLS[key];
   if (!tool) { alert('工具未找到'); return; }
   if (__toolBusy) return;
   __toolBusy = true;
-  var chain = OCR_NEED[key] ? ensureOCR(OCR_NEED[key]) : Promise.resolve();
-  chain.then(function () {
-    return loadData('assets/pkg/' + key + '.js', 'pkg_' + key);
-  }).then(function (html) {
+
+  // 构建本次需要的加载步骤（OCR 资源 + 工具本体），并标注是否已缓存
+  var ocrKeys = OCR_NEED[key] || [];
+  var stepsDef = ocrKeys.map(function (name) {
+    return { label: OCR_LABEL[name] || name, cached: !!window.OFFLINE_ASSETS[name] };
+  });
+  stepsDef.push({ label: '工具界面', cached: Object.prototype.hasOwnProperty.call(__D, 'pkg_' + key) });
+  var allCached = stepsDef.every(function (d) { return d.cached; });
+
+  function enter() {
+    var html = __D['pkg_' + key];
     document.getElementById('toolTitle').textContent = tool.title;
     var frame = document.getElementById('toolFrame');
     frame.onload = function () {
@@ -1067,9 +1199,37 @@ function openTool(key) {
     });
     closeSwitchMenu();
     window.scrollTo(0, 0);
+  }
+
+  // 全部已缓存：直接秒开，不弹进度条（避免一闪而过）
+  if (allCached) { enter(); __toolBusy = false; return; }
+
+  LoadingUI.begin(tool.title, '首次加载需要少量时间，之后会自动缓存', stepsDef);
+
+  // 并行加载（保持速度），逐组件上报进度
+  var promises = [];
+  ocrKeys.forEach(function (name, i) {
+    if (window.OFFLINE_ASSETS[name]) return;
+    LoadingUI.setState(i, 'loading');
+    promises.push(loadData('assets/ocr/' + name + '.js', 'ocr_' + name).then(function (v) {
+      window.OFFLINE_ASSETS[name] = v;
+      LoadingUI.setState(i, 'done');
+    }));
+  });
+  var pkgIndex = stepsDef.length - 1;
+  if (!Object.prototype.hasOwnProperty.call(__D, 'pkg_' + key)) {
+    LoadingUI.setState(pkgIndex, 'loading');
+    promises.push(loadData('assets/pkg/' + key + '.js', 'pkg_' + key).then(function () {
+      LoadingUI.setState(pkgIndex, 'done');
+    }));
+  }
+
+  Promise.all(promises).then(function () {
+    LoadingUI.finish(function () { enter(); __toolBusy = false; });
   }).catch(function (err) {
-    alert('工具加载失败，请确认 assets 文件夹完整且未被移动或改名。\n' + ((err && err.message) || err));
-  }).then(function () { __toolBusy = false; });
+    LoadingUI.error(err);
+    __toolBusy = false;
+  });
 }
 
 function closeTool() {
@@ -1104,20 +1264,32 @@ function closeGuide() {
   }
 }
 
-/* ---------- 图文演示弹窗（按需加载） ---------- */
+/* ---------- 图文演示弹窗（按需加载，复用进度组件） ---------- */
 function showDemo(key) {
   var d = DEMOS[key];
   if (!d) { alert('未找到该工具的图文说明'); return; }
   closeSwitchMenu();
-  loadData('assets/demo/' + key + '.js', 'demo_' + key).then(function (html) {
+  var cached = Object.prototype.hasOwnProperty.call(__D, 'demo_' + key);
+
+  function open() {
+    var html = __D['demo_' + key];
     document.getElementById('demoTitle').textContent = d.title;
     document.getElementById('demoSub').textContent = '· 图文使用说明（可点「下一步」逐步观看）';
     var f = document.getElementById('demoFrame');
     f.srcdoc = html;
     document.getElementById('demoModal').classList.add('active');
     document.body.style.overflow = 'hidden';
+  }
+
+  if (cached) { open(); return; }
+
+  LoadingUI.begin(d.title, '正在加载图文演示…', [{ label: '图文演示内容', cached: false }]);
+  LoadingUI.setState(0, 'loading');
+  loadData('assets/demo/' + key + '.js', 'demo_' + key).then(function () {
+    LoadingUI.setState(0, 'done');
+    LoadingUI.finish(function () { open(); });
   }).catch(function (err) {
-    alert('图文说明加载失败，请确认 assets 文件夹完整。\n' + ((err && err.message) || err));
+    LoadingUI.error(err);
   });
 }
 function closeDemo(e) {
