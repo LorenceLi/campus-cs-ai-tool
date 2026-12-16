@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>校区综合客服 AI 工具</title>
+<title>校区综合客服课务工具台</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -585,9 +585,8 @@
 
 <div id="homeView">
   <div class="header">
-    <h1>校区综合客服 AI 工具</h1>
-    <div class="version">版本：6.5 &nbsp;|&nbsp; 更新时间：2026年12月10日</div>
-    <p>一站式整合 · 高效办公 · 点击下方模块进入对应工具</p>
+    <h1>校区综合客服课务工具台</h1>
+    <div class="version">版本：6.5 &nbsp;|&nbsp; 更新时间：2026年12月16日</div>
   </div>
   <div class="modules-grid">
     <div class="module-card blue">
@@ -670,7 +669,7 @@
       <div class="card-top">
         <div class="module-icon">💼</div>
         <div class="module-title">个人日常工作</div>
-        <div class="module-desc">考勤导入表制作与 VOC 排名分析</div>
+        <div class="module-desc">考勤导入表制作</div>
       </div>
       <div class="card-body">
         <div class="tool-list">
@@ -680,13 +679,6 @@
             </button>
             <button class="demo-btn" onclick="showDemo('attendance')" title="查看图文使用说明">图文</button>
             <button class="help-btn" onclick="showGuide('attendance')" title="查看使用说明">?</button>
-          </div>
-          <div class="tool-row">
-            <button class="tool-btn" onclick="openTool('voc')">
-              <span>VOC数据排名分析</span><span class="arrow">›</span>
-            </button>
-            <button class="demo-btn" onclick="showDemo('voc')" title="查看图文使用说明">图文</button>
-            <button class="help-btn" onclick="showGuide('voc')" title="查看使用说明">?</button>
           </div>
         </div>
       </div>
@@ -703,24 +695,16 @@
       </div>
       <div class="template-body">
         <p class="tpl-intro">各工具配套 Excel 空白模板，点击即可下载</p>
-<a class="tpl-row" href="templates/教材差异表-模板.xlsx" download>
-        <span class="tpl-file">📗 <span class="tpl-name">教材差异表-模板</span><span class="tpl-tag">教材差异表制作</span></span>
-        <span class="tpl-btn">下载</span>
-      </a>
-      <a class="tpl-row" href="templates/教材签收表-模板.xlsx" download>
-        <span class="tpl-file">📗 <span class="tpl-name">教材签收表-模板</span><span class="tpl-tag">教材签收表制作</span></span>
-        <span class="tpl-btn">下载</span>
-      </a>
-      <a class="tpl-row" href="templates/教材袋装空白封面-模板.xlsx" download>
-        <span class="tpl-file">📗 <span class="tpl-name">教材袋装空白封面-模板</span><span class="tpl-tag">签收表封面制作</span></span>
-        <span class="tpl-btn">下载</span>
-      </a>
-      <a class="tpl-row" href="templates/书包领取表-模板.xls" download>
+<a class="tpl-row" href="templates/书包领取表-模板.xls" download>
         <span class="tpl-file">📗 <span class="tpl-name">书包领取表-模板</span><span class="tpl-tag">新生书包领取表制作</span></span>
         <span class="tpl-btn">下载</span>
       </a>
       <a class="tpl-row" href="templates/退库贴箱表-模板.xlsx" download>
         <span class="tpl-file">📗 <span class="tpl-name">退库贴箱表-模板</span><span class="tpl-tag">教材退库贴箱表制作</span></span>
+        <span class="tpl-btn">下载</span>
+      </a>
+      <a class="tpl-row" href="templates/教室容量表-模板.xlsx" download>
+        <span class="tpl-file">📗 <span class="tpl-name">教室容量表-模板</span><span class="tpl-tag">校区重复排课核查</span></span>
         <span class="tpl-btn">下载</span>
       </a>
       </div>
@@ -734,19 +718,19 @@
           <summary>📚 教材差异表制作</summary>
           <div class="guide-content">
             <h4>工具功能</h4>
-            <p>直接上传 4 个模块的原始数据表格，工具自动识别列名、自动筛选清洗，一键生成教材清点差异表并导出 Excel。</p>
+            <p>直接上传 3 个模块的原始数据表格，工具自动识别列名、自动筛选清洗，一键生成教材清点差异表并导出 Excel。</p>
             <h4>使用步骤</h4>
             <ol>
               <li>设置差异表标题（可自由编辑，导出时作为表格大标题）</li>
               <li>上传模块1：教材发放明细（原始数据，支持一次多选上传多个文件）</li>
               <li>上传模块2：教材库存明细（原始数据，按"库存数量"列计算）</li>
               <li>上传模块3：学员明细（原始数据，系统自动筛选课次=1、剔除补课=调出）</li>
-              <li>上传模块4：教材差异表模板（用于确定班级范围与表头）</li>
+              <li>差异表模板已内置，无需上传（用于确定班级范围与表头）</li>
               <li>点击「生成差异表」，系统自动识别列名并计算</li>
               <li>查看统计结果：班级总数、教材种类、库存充足、刚好持平、教材缺口、异常项</li>
               <li>点击「导出 Excel」下载差异表</li>
             </ol>
-            <div class="notice">⚠️ 无需对原始表格做任何格式或内容处理，系统导出的原始表格可直接上传；模块1支持多文件合并；四个模块均需上传；系统自动识别列名，兼容不同表格格式。</div>
+            <div class="notice">⚠️ 无需对原始表格做任何格式或内容处理，系统导出的原始表格可直接上传；模块1支持多文件合并；三份数据表均需上传，差异表模板已内置；系统自动识别列名，兼容不同表格格式。</div>
           </div>
         </details>
 
@@ -849,22 +833,6 @@
           </div>
         </details>
 
-        <details class="guide-item" id="guide-voc">
-          <summary>📊 VOC数据排名分析</summary>
-          <div class="guide-content">
-            <h4>工具功能</h4>
-            <p>导入 VOC 原始数据和人员分组，自动计算触达率、接通率、回访率及个人 / 分组排名，展示达标差距与可视化图表。</p>
-            <h4>使用步骤</h4>
-            <ol>
-              <li>上传 VOC 数据表格（原始数据，可含 1 个或多个客户明细工作表，自动识别退班 / NPS、自动定位列，无需任何处理）</li>
-              <li>可选上传人员分组表格（A列=组名，B列=姓名，导入后自动保存到浏览器）</li>
-              <li>可按分配时间筛选（默认最新时间，也可选全部时间），点击「开始分析」</li>
-              <li>查看 Top10 三率对比、回访成功率分布、个人 / 小组排名及达标情况</li>
-            </ol>
-            <div class="notice">⚠️ VOC 原始数据表直接上传即可，无需任何数据与格式处理，也无需单独的分配总量表；分组表可选；人员分组自动保存浏览器，清除数据后需重新上传；图表功能需联网加载；详细统计口径见工具内说明。</div>
-          </div>
-        </details>
-
   </div>
 
 </div>
@@ -895,7 +863,6 @@
         <div class="menu-sep"></div>
         <div class="menu-label">个人日常工作</div>
         <button data-tool="attendance" onclick="openTool('attendance')">📋 考勤导入表制作</button>
-        <button data-tool="voc" onclick="openTool('voc')">📊 VOC数据排名分析</button>
       </div>
     </div>
   </div>
@@ -979,7 +946,6 @@ var TOOLS = {
   attendance: { title: '考勤导入表制作' },
   schedule:   { title: '校区排课数量与时段统计' },
   rename:     { title: '教材签收表命名' },
-  voc:        { title: 'VOC数据排名分析' },
   roomcheck:  { title: '校区重复排课核查' },
   returnbook: { title: '教材退库贴箱表制作' }
 };
@@ -991,8 +957,7 @@ var DEMOS = {
   schoolbag:  { title: '新生书包领取表制作' },
   attendance: { title: '考勤导入表制作' },
   schedule:   { title: '校区排课数量与时段统计' },
-  rename:     { title: '教材签收表命名' },
-  voc:        { title: 'VOC数据排名分析' }
+  rename:     { title: '教材签收表命名' }
 };
 
 /* ---------- 各工具所需的离线 OCR 资源（按需注入） ---------- */
@@ -1016,7 +981,7 @@ var GUIDE_PAGES = {
   roomcheck: 'assets/guide/roomcheck/guide.html',
   returnbook: 'assets/guide/returnbook/guide.html'
 };
-var GUIDE_ICONS = { diff: '📚', sign: '📦', schoolbag: '🎒', attendance: '📋', schedule: '📅', voc: '📊' };
+var GUIDE_ICONS = { diff: '📚', sign: '📦', schoolbag: '🎒', attendance: '📋', schedule: '📅' };
 
 /* ============================================================
    按需加载器：动态 <script> 注入
