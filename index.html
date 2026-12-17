@@ -695,10 +695,6 @@
       </div>
       <div class="template-body">
         <p class="tpl-intro">各工具配套 Excel 空白模板，点击即可下载</p>
-<a class="tpl-row" href="templates/书包领取表-模板.xls" download>
-        <span class="tpl-file">📗 <span class="tpl-name">书包领取表-模板</span><span class="tpl-tag">新生书包领取表制作</span></span>
-        <span class="tpl-btn">下载</span>
-      </a>
       <a class="tpl-row" href="templates/退库贴箱表-模板.xlsx" download>
         <span class="tpl-file">📗 <span class="tpl-name">退库贴箱表-模板</span><span class="tpl-tag">教材退库贴箱表制作</span></span>
         <span class="tpl-btn">下载</span>
@@ -760,12 +756,11 @@
             <ol>
               <li>上传模块1：新生书包发放明细（原始数据），上传后在下拉框中选择需要制作的校区</li>
               <li>上传模块2：班级信息（原始数据，系统自动剔除课次≠1的记录）</li>
-              <li>上传模块3：书包领取表模板（格式模板）</li>
               <li>设置表格抬头标题</li>
               <li>系统按班号自动分 Sheet 生成领取表</li>
               <li>批量导出所有班级的领取表</li>
             </ol>
-            <div class="notice">⚠️ 直接上传原始数据即可；模块1上传后必须先在"选择制作校区"中选择校区；每个班级为一个独立 Sheet，备注列格式为"教室-时间-教师名称"；每个 Sheet 保留模板的 18 行空白数据行。</div>
+            <div class="notice">⚠️ 直接上传原始数据即可；模块1上传后必须先在"选择制作校区"中选择校区；每个班级为一个独立 Sheet，备注列格式为"教室-时间-教师名称"；每个 Sheet 保留 18 行空白数据行。</div>
           </div>
         </details>
 
@@ -773,16 +768,15 @@
           <summary>📋 考勤导入表制作</summary>
           <div class="guide-content">
             <h4>工具功能</h4>
-            <p>支持批量粘贴、图片识别、手动录入三种方式，一键将排班表转换为标准 Excel 考勤表。</p>
+            <p>通过批量粘贴「日期 + 排班代码」数据，自动解析班次与上下班时段，一键生成标准 Excel 考勤表。</p>
             <h4>使用步骤</h4>
             <ol>
               <li>填写员工号、姓名、年份（自动保存）</li>
-              <li>选择数据输入方式（推荐「批量粘贴」：从 Excel 复制排班数据直接粘贴，准确高效）</li>
-              <li>也可选择「图片识别」（上传 PNG/JPG 排班图，OCR 自动识别，结果可修改）或「手动录入」</li>
-              <li>在右侧表格中核对、修改数据</li>
+              <li>在左侧粘贴从 Excel 复制的排班数据（每行一条：日期 + 排班代码）</li>
+              <li>点击「解析并填入表格」，在右侧表格核对、修改（可增删行、按日期排序）</li>
               <li>点击「导出 Excel」下载标准格式表格</li>
             </ol>
-            <div class="notice">⚠️ 批量粘贴支持"日期 + 排班代码"两列模式，从 Excel 复制后直接粘贴即可；图片识别需联网，OCR 可能存在少量误差，建议识别后核对；推荐优先使用批量粘贴方式。</div>
+            <div class="notice">⚠️ 数据支持空格 / Tab / 逗号分隔，日期格式如 <code>7月26日</code>、<code>8-1</code>、<code>2026-07-26</code> 均可；班次代码自动匹配上下班时间，休息、请假按规则识别；解析后可在表格中直接修改。</div>
           </div>
         </details>
 
@@ -934,7 +928,7 @@
 /* ============================================================
    轻量主页：工具 / 离线引擎 / 图文演示全部按需加载
    - 主页仅保留标题等小元数据，打开即渲染
-   - 点击工具时才加载对应文件；OCR 引擎仅 attendance/rename 需要时注入
+   - 点击工具时才加载对应文件；OCR 引擎仅 rename 需要时注入
    - 全程本地相对路径、离线可用，不依赖任何 CDN
    ============================================================ */
 
@@ -962,7 +956,6 @@ var DEMOS = {
 
 /* ---------- 各工具所需的离线 OCR 资源（按需注入） ---------- */
 var OCR_NEED = {
-  attendance: ['core', 'chi', 'eng'],
   rename:     ['core', 'chi', 'eng', 'pdfworker']
 };
 var OCR_LABEL = {
