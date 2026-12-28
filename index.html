@@ -579,14 +579,159 @@
   .lc-btn { padding: 9px 18px; border-radius: 10px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .lc-btn.ghost { background: #fff; color: #636e72; border: 1.5px solid #dfe6e9; }
   .lc-btn.ghost:hover { background: #f5f6f8; }
+
+  /* ============================================================
+     方案B 青绿柔光主题（2026-12-28）：四栏横排 + 静态图标
+     仅覆盖视觉样式，不改变结构、类名与点击逻辑
+     ============================================================ */
+  body {
+    background: linear-gradient(155deg,#e7f7f0 0%,#f2f8ff 52%,#fdf4e7 100%) fixed !important;
+    color: #23423a;
+  }
+  #homeView { padding: 38px 32px 46px; }
+  .header { margin-bottom: 28px; }
+  .home-logo {
+    width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 18px;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg,#34d399,#0ea5e9);
+    box-shadow: 0 12px 24px rgba(14,165,233,.25);
+  }
+  .home-logo svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .header h1 {
+    font-size: 30px; letter-spacing: 2px; margin-bottom: 14px;
+    color: #10382f !important; -webkit-text-fill-color: #10382f !important;
+    background: none !important;
+  }
+  .header .version {
+    background: rgba(255,255,255,.72) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    color: #0f766e !important; box-shadow: 0 4px 14px rgba(15,118,110,.08);
+  }
+
+  /* 四板块横向一排 */
+  .modules-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 18px; max-width: 1360px; margin-bottom: 20px;
+  }
+  .module-card {
+    display: flex; flex-direction: column;
+    background: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 32px rgba(15,118,110,.08) !important;
+    overflow: hidden;
+  }
+  .module-card:hover {
+    transform: none !important;
+    box-shadow: 0 14px 36px rgba(15,118,110,.12) !important;
+    border-color: rgba(153,246,228,.9) !important;
+  }
+  .card-top { padding: 18px 18px 13px; }
+  .module-card .card-top {
+    background: linear-gradient(135deg,rgba(45,212,191,.09),rgba(14,165,233,.06)) !important;
+  }
+  .module-icon {
+    width: 44px; height: 44px; border-radius: 14px; font-size: 23px;
+    margin-bottom: 11px; box-shadow: 0 8px 16px rgba(14,165,233,.20) !important;
+  }
+  .blue .module-icon   { background: linear-gradient(135deg,#34d399,#10b981) !important; }
+  .green .module-icon  { background: linear-gradient(135deg,#38bdf8,#0ea5e9) !important; }
+  .orange .module-icon { background: linear-gradient(135deg,#fbbf24,#f59e0b) !important; }
+  .gray .module-icon   { background: linear-gradient(135deg,#a78bfa,#8b5cf6) !important; }
+  .module-title { font-size: 16.5px; color: #10382f; }
+  .module-desc { font-size: 12px; color: #7a908a; line-height: 1.5; }
+  .card-body { padding: 12px 14px 16px; flex: 1; }
+  .tool-list { gap: 8px; }
+
+  .tool-row { gap: 6px; }
+  .tool-btn {
+    padding: 10px 11px; border-radius: 11px; font-size: 13.5px;
+    background: #f5faf9 !important; border: 1px solid #e8f3ef !important;
+    color: #23423a !important;
+  }
+  .blue .tool-btn:hover, .green .tool-btn:hover, .orange .tool-btn:hover, .gray .tool-btn:hover {
+    background: #ffffff !important; border-color: #bfe7dc !important; color: #0f766e !important;
+  }
+  .tool-btn > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tool-btn .arrow {
+    width: auto; height: auto; background: transparent !important; box-shadow: none !important;
+    color: #7fc9b8 !important; font-size: 17px;
+  }
+  .tool-btn:hover .arrow { transform: none !important; background: transparent !important; color: #0d9488 !important; }
+
+  .guide-page-btn {
+    min-width: auto; padding: 0 11px; border-radius: 9px; font-size: 12px;
+    background: #ffffff !important; color: #0d9488 !important;
+    border: 1px solid #bfe7dc !important; box-shadow: none !important;
+  }
+  .guide-page-btn:hover { transform: none !important; background: #f0fdfa !important; box-shadow: none !important; }
+  .demo-btn, .help-btn {
+    width: 38px; border-radius: 9px; background: #ffffff !important;
+    border: 1px solid #e0ece8 !important; color: #5b726b !important;
+  }
+  .demo-btn:hover, .help-btn:hover {
+    transform: none !important; background: #f0fdfa !important;
+    border-color: #99f6e4 !important; color: #0f766e !important; box-shadow: none !important;
+  }
+
+  /* 模板下载置底 */
+  .template-section { max-width: 1360px; margin-bottom: 10px; }
+  .template-card {
+    background: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 32px rgba(15,118,110,.08) !important;
+  }
+  .template-card:hover { transform: none !important; border-color: rgba(153,246,228,.9) !important; }
+  .template-header { background: linear-gradient(135deg,rgba(45,212,191,.09),rgba(14,165,233,.06)) !important; }
+  .template-header .collapse-arrow { margin-left: 0; }
+  .template-card .collapse-hint { margin-left: auto; margin-right: 10px; }
+  .template-icon {
+    background: #e6f6f1 !important; color: #0d9488 !important;
+    box-shadow: none !important;
+  }
+  .template-title { color: #10382f; }
+  .tpl-row { background: #f5faf9; border: 1px solid #e8f3ef; }
+  .tpl-row:hover { background: #ffffff; border-color: #bfe7dc; }
+  .tpl-name { color: #23423a; }
+  .tpl-tag { color: #0f766e !important; background: #e6f6f1 !important; }
+  .tpl-btn {
+    background: linear-gradient(135deg,#2dd4bf,#0ea5e9) !important;
+    box-shadow: 0 6px 14px rgba(14,165,233,.20) !important;
+  }
+  .tpl-row:hover .tpl-btn { transform: none !important; box-shadow: 0 6px 14px rgba(14,165,233,.20) !important; }
+
+  /* 工具内导航 / 弹窗 / 加载条统一青绿 */
+  .tool-navbar { background: linear-gradient(135deg,#14b8a6,#0ea5e9) !important; box-shadow: 0 2px 12px rgba(14,165,233,.22) !important; }
+  .modal-header, .demo-header { background: linear-gradient(135deg,#14b8a6,#0ea5e9) !important; }
+  .demo-box iframe { background: #f2faf7; }
+  .loading-spin { border-color: #d7f3ec; border-top-color: #0d9488; }
+  .lc-percent { color: #0d9488; }
+  .lc-bar { background: #e6f6f1; }
+  .lc-bar-fill { background: linear-gradient(90deg,#2dd4bf,#0ea5e9) !important; }
+  .lc-bar-fill::after { content: none; animation: none; }
+
+  /* 宽屏四栏；中屏两栏；窄屏一栏 */
+  @media (max-width: 1200px) {
+    .modules-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; max-width: 900px; }
+    .template-section { max-width: 900px; }
+  }
+  @media (max-width: 640px) {
+    #homeView { padding: 28px 14px 36px; }
+    .modules-grid { grid-template-columns: 1fr !important; }
+    .header h1 { font-size: 24px; }
+  }
 </style>
 </head>
 <body>
 
 <div id="homeView">
   <div class="header">
+    <span class="home-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>
+    </span>
     <h1>校区综合客服课务工具台</h1>
-    <div class="version">版本：6.6 &nbsp;|&nbsp; 更新时间：2026年12月26日</div>
+    <div class="version">版本：6.7 &nbsp;|&nbsp; 更新时间：2026年12月26日</div>
   </div>
   <div class="modules-grid">
     <div class="module-card blue">
@@ -709,60 +854,6 @@
 
   <!-- 使用说明数据区（供工具旁「?」弹窗调用，页面不显示） -->
   <div id="guideData" style="display:none;">
-
-        <details class="guide-item" id="guide-diff">
-          <summary>📚 教材差异表制作</summary>
-          <div class="guide-content">
-            <h4>工具功能</h4>
-            <p>直接上传 3 个模块的原始数据表格，工具自动识别列名、自动筛选清洗，一键生成教材清点差异表并导出 Excel。</p>
-            <h4>使用步骤</h4>
-            <ol>
-              <li>设置差异表标题（可自由编辑，导出时作为表格大标题）</li>
-              <li>上传模块1：教材发放明细（原始数据，支持一次多选上传多个文件）</li>
-              <li>上传模块2：教材库存明细（原始数据，按"库存数量"列计算）</li>
-              <li>上传模块3：学员明细（原始数据，系统自动筛选课次=1、剔除补课=调出）</li>
-              <li>差异表模板已内置，无需上传（用于确定班级范围与表头）</li>
-              <li>点击「生成差异表」，系统自动识别列名并计算</li>
-              <li>查看统计结果：班级总数、教材种类、库存充足、刚好持平、教材缺口、异常项</li>
-              <li>点击「导出 Excel」下载差异表</li>
-            </ol>
-            <div class="notice">⚠️ 无需对原始表格做任何格式或内容处理，系统导出的原始表格可直接上传；模块1支持多文件合并；三份数据表均需上传，差异表模板已内置；系统自动识别列名，兼容不同表格格式。</div>
-          </div>
-        </details>
-
-        <details class="guide-item" id="guide-sign">
-          <summary>📦 教材签收表制作</summary>
-          <div class="guide-content">
-            <h4>工具功能</h4>
-            <p>上传 3 个模块的原始 Excel 表格，工具自动识别列名、自动过滤课次，同时生成教材签收表和封面，两个文件独立下载。</p>
-            <h4>使用步骤</h4>
-            <ol>
-              <li>上传模块1：教材发放明细（原始数据，支持多文件）</li>
-              <li>上传模块2：班级信息（原始数据，自动过滤课次=1）</li>
-              <li>上传模块3：学员信息（原始数据，自动过滤课次=1，自动识别备注列）</li>
-              <li>点击「开始生成」</li>
-              <li>生成后分别下载教材签收表和封面文件</li>
-            </ol>
-            <div class="notice">⚠️ 无需对原始表格做任何格式处理，直接上传原始数据即可；系统自动识别"补课/备注"列，调入 / 调出学员自动填入签收表备注栏；签收表与封面的格式模板已内置在工具中，无需单独上传，三个模块均需上传，缺一不可。</div>
-          </div>
-        </details>
-
-        <details class="guide-item" id="guide-schoolbag">
-          <summary>🎒 新生书包领取表制作</summary>
-          <div class="guide-content">
-            <h4>工具功能</h4>
-            <p>上传原始数据，自动筛选校区、剔除无效课次，一键按班号生成新生书包领取表，支持批量导出。</p>
-            <h4>使用步骤</h4>
-            <ol>
-              <li>上传模块1：新生书包发放明细（原始数据），上传后在下拉框中选择需要制作的校区</li>
-              <li>上传模块2：班级信息（原始数据，系统自动剔除课次≠1的记录）</li>
-              <li>设置表格抬头标题</li>
-              <li>系统按班号自动分 Sheet 生成领取表</li>
-              <li>批量导出所有班级的领取表</li>
-            </ol>
-            <div class="notice">⚠️ 直接上传原始数据即可；模块1上传后必须先在"选择制作校区"中选择校区；每个班级为一个独立 Sheet，备注列格式为"教室-时间-教师名称"；每个 Sheet 保留 18 行空白数据行。</div>
-          </div>
-        </details>
 
         <details class="guide-item" id="guide-attendance">
           <summary>📋 考勤导入表制作</summary>
