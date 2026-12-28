@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自动制作新生书包领取表 · 使用说明</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff8c42'/><rect x='26' y='24' width='48' height='52' rx='6' fill='white'/><rect x='34' y='36' width='32' height='5' rx='2' fill='%23ff8c42'/><rect x='34' y='47' width='32' height='5' rx='2' fill='%23ffb27a'/><rect x='34' y='58' width='20' height='5' rx='2' fill='%23ffb27a'/></svg>">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>新生书包领取表制作使用说明</title>
+<link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' rx='22' fill='%23ff8c42'/&gt;&lt;rect x='26' y='24' width='48' height='52' rx='6' fill='white'/&gt;&lt;rect x='34' y='36' width='32' height='5' rx='2' fill='%23ff8c42'/&gt;&lt;rect x='34' y='47' width='32' height='5' rx='2' fill='%23ffb27a'/&gt;&lt;rect x='34' y='58' width='20' height='5' rx='2' fill='%23ffb27a'/&gt;&lt;/svg&gt;" rel="icon"/>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   :root{
@@ -22,7 +22,6 @@
   }
   .wrap{ max-width:960px; margin:0 auto; padding:0 22px 70px; }
 
-  /* ===== 顶部 ===== */
   .hero{ text-align:center; padding:58px 20px 34px; }
   .hero .badge{
     display:inline-flex; align-items:center; gap:7px;
@@ -34,9 +33,8 @@
     background:linear-gradient(135deg,#ff7e5f,#feb47b);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .hero p{ color:var(--ink-sub); font-size:15px; max-width:640px; margin:0 auto; }
+  .hero p{ color:var(--ink-sub); font-size:15px; max-width:720px; margin:0 auto; }
 
-  /* ===== 目录 ===== */
   .toc{
     background:#fff; border-radius:18px; padding:22px 26px; margin:8px 0 34px;
     box-shadow:0 4px 20px rgba(0,0,0,.05); border:1px solid var(--line);
@@ -46,16 +44,15 @@
   .toc li{ counter-increment:toc; }
   .toc a{
     display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none;
-    font-size:14.5px; padding:7px 12px; border-radius:10px; transition:all .18s;
+    font-size:14.5px; padding:7px 12px; border-radius:10px;
   }
   .toc a::before{
     content:counter(toc); flex:none; width:24px; height:24px; border-radius:50%;
     background:var(--orange-soft); color:var(--orange-deep); font-size:12.5px; font-weight:700;
     display:flex; align-items:center; justify-content:center;
   }
-  .toc a:hover{ background:var(--orange-soft); color:var(--orange-deep); transform:translateX(3px); }
+  .toc a:hover{ background:var(--orange-soft); color:var(--orange-deep); }
 
-  /* ===== 章节标题 ===== */
   .chapter{ margin:46px 0 8px; }
   .chapter-head{ display:flex; align-items:center; gap:14px; margin-bottom:20px; }
   .chapter-num{
@@ -66,11 +63,10 @@
   .chapter-head h2{ font-size:22px; font-weight:800; }
   .chapter-head .sub{ font-size:13px; color:var(--ink-sub); margin-top:2px; }
 
-  /* ===== 准备：3 份文件 ===== */
-  .files{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .files{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
   .file-card{
     background:#fff; border-radius:16px; padding:18px 18px 16px; border:1px solid var(--line);
-    box-shadow:0 3px 14px rgba(0,0,0,.04); position:relative;
+    box-shadow:0 3px 14px rgba(0,0,0,.04);
   }
   .file-card .mod{
     display:inline-block; font-size:12px; font-weight:700; color:#fff;
@@ -79,12 +75,7 @@
   }
   .file-card h4{ font-size:15.5px; margin-bottom:5px; }
   .file-card p{ font-size:13.5px; color:var(--ink-sub); }
-  .src-tag{
-    display:inline-flex; align-items:center; gap:5px; margin-top:10px; font-size:12.5px; font-weight:600;
-    color:var(--orange-deep); background:var(--orange-soft); padding:4px 11px; border-radius:8px;
-  }
 
-  /* ===== 步骤 ===== */
   .step{ margin-bottom:30px; scroll-margin-top:24px; }
   .step-title{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
   .step-no{
@@ -96,7 +87,7 @@
   .step-desc{ font-size:14.5px; color:#5d5148; margin:0 0 12px 44px; }
   .shot{
     background:#fff; border-radius:14px; padding:10px; border:1px solid var(--line);
-    box-shadow:0 6px 22px rgba(0,0,0,.07); margin-left:44px; margin-bottom:14px;
+    box-shadow:0 6px 22px rgba(0,0,0,.07); margin:0 0 14px 44px;
   }
   .shot img{
     display:block; width:100%; border-radius:9px; cursor:zoom-in; border:1px solid #f3ece5;
@@ -106,8 +97,19 @@
     margin:10px 0 0 44px; font-size:13.5px; color:#8a5a2b; background:#fff6ec;
     border-left:3px solid var(--orange); border-radius:0 10px 10px 0; padding:10px 15px;
   }
+  .check-card{
+    margin-left:44px; background:#fff; border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 3px 14px rgba(0,0,0,.04); padding:20px 24px;
+  }
+  .check-card h3{ font-size:16px; margin-bottom:13px; }
+  .check-list{ list-style:none; display:grid; gap:11px; }
+  .check-list li{ position:relative; padding-left:27px; font-size:14.5px; color:#5d5148; }
+  .check-list li::before{
+    content:""; position:absolute; left:2px; top:.58em; width:8px; height:8px;
+    border-radius:50%; background:var(--orange);
+  }
+  .plain-tip{ margin:14px 0 0 44px; font-size:14px; color:#5d5148; }
 
-  /* ===== Lightbox ===== */
   .lightbox{
     position:fixed; inset:0; background:rgba(30,20,12,.86); z-index:99;
     display:none; align-items:center; justify-content:center; padding:34px;
@@ -119,7 +121,6 @@
     background:rgba(255,255,255,.16); color:#fff; border:none; font-size:22px; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
   }
-  .lightbox .close:hover{ background:rgba(255,255,255,.3); }
 
   footer{ text-align:center; color:var(--ink-sub); font-size:13px; margin-top:50px; padding-top:26px; border-top:1px solid var(--line); }
 
@@ -128,145 +129,166 @@
     .toc ol{ grid-template-columns:1fr; }
     .files{ grid-template-columns:1fr; }
     .chapter-head h2{ font-size:19px; }
-    .step-desc, .shot, .note{ margin-left:0; }
+    .step-desc, .shot, .note, .check-card, .plain-tip{ margin-left:0; }
     .step-title{ gap:10px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- ===== 顶部 ===== -->
   <header class="hero">
     <span class="badge">图文使用说明 · 零基础分步指引</span>
-    <h1>自动制作新生书包领取表</h1>
-    <p>本工具可一键生成各班级的新生书包领取表。它需要提交三份文件，下面按「准备文件 → 下载模板 → ERP 取数 → 导入生成」的顺序，带您完整走一遍操作流程。</p>
+    <h1>新生书包领取表制作</h1>
+    <p>本工具根据《新生书包发放明细》和 ERP 导出的《班级信息》，按校区自动生成各班级的新生书包领取表。当前版本已内置领取表格式，只需上传 2 份原始数据。</p>
   </header>
 
-  <!-- ===== 目录 ===== -->
   <nav class="toc">
     <h3>本说明目录</h3>
     <ol>
-      <li><a href="#ch1">准备：3 份文件</a></li>
-      <li><a href="#ch2">下载模块3 空白模板</a></li>
-      <li><a href="#ch3">获取模块2《班级信息》</a></li>
-      <li><a href="#ch4">导入工具并生成领取表</a></li>
+      <li><a href="#ch1">准备 2 份原始数据</a></li>
+      <li><a href="#ch2">获取《班级信息》</a></li>
+      <li><a href="#ch3">上传文件并选择制作校区</a></li>
+      <li><a href="#ch4">预览核对并生成 Excel</a></li>
+      <li><a href="#ch5">生成后核对与常见提示</a></li>
     </ol>
   </nav>
 
-  <!-- ===== 章节1：准备 ===== -->
   <section class="chapter" id="ch1">
     <div class="chapter-head">
       <div class="chapter-num">1</div>
-      <div><h2>准备：3 份文件</h2><div class="sub">工具运行前，需要先备齐以下 3 份文件</div></div>
+      <div><h2>准备 2 份原始数据</h2><div class="sub">原始表格不需要调整格式，也不需要删除列</div></div>
     </div>
     <div class="files">
       <div class="file-card">
         <span class="mod">模块 1</span>
-        <h4>书包发放明细</h4>
-        <p>每季度开课时的新生书包发放清单，工具据此判断每班应发书包。</p>
-        <span class="src-tag">来源：钉钉「校区物资配送对接群」</span>
+        <h4>新生书包发放明细</h4>
+        <p>用于识别校区、班号、班级名称、学生姓名、学员编号等信息，判断每位学员所属班级。</p>
       </div>
       <div class="file-card">
         <span class="mod">模块 2</span>
         <h4>班级信息</h4>
-        <p>班级维度的课次、教室、时间等信息，按下面第 3 章从 ERP 导出。</p>
-        <span class="src-tag">来源：ERP 导出（见第 3 章）</span>
-      </div>
-      <div class="file-card">
-        <span class="mod">模块 3</span>
-        <h4>书包领取表模板</h4>
-        <p>领取表的空白格式模板，无需自己制作，直接在网页下载。</p>
-        <span class="src-tag">来源：网页「模板下载」</span>
+        <p>从 ERP“班级课次汇总”导出，用于补充教室、上课时间、授课教师等信息；系统会自动剔除课次不等于 1 的记录。</p>
       </div>
     </div>
-    <div class="note">模块 1 可直接使用钉钉「校区物资配送对接群」或其他途径获得的每季度开课时新生书包发放明细；模块 3 的模板在网页下方「模板下载」中获取。因此本说明重点演示模块 2 的获取方式与工具的使用。</div>
+    <div class="note">生成结果保留原领取表的标题、表头、签字行和空白行格式。</div>
   </section>
 
-  <!-- ===== 章节2：下载模板 ===== -->
   <section class="chapter" id="ch2">
     <div class="chapter-head">
       <div class="chapter-num">2</div>
-      <div><h2>下载模块3 空白模板</h2><div class="sub">先把模块 3 的空白模板下载到电脑</div></div>
+      <div><h2>获取《班级信息》</h2><div class="sub">已有符合时间范围的最新表格时可直接使用</div></div>
     </div>
+    <p class="step-desc" style="margin-left:0;">如果已有符合时间范围的最新班级信息表，可直接使用；如果需要重新导出，请按以下步骤操作。</p>
+
     <div class="step">
-      <div class="step-title"><span class="step-no">1</span><h3>展开「模板下载」卡片</h3></div>
-      <p class="step-desc">在网页主页找到「模板下载」卡片，点击展开后，下载「书包领取表-模板」文件，这就是模块 3《书包领取表模板》。</p>
-      <div class="shot"><img src="schoolbag-01.jpg" alt="网页模板下载卡片" loading="lazy"></div>
+      <div class="step-title"><span class="step-no">1</span><h3>登录 ERP 系统</h3></div>
+      <p class="step-desc">在浏览器打开 ERP 系统（erp.xdf.cn），使用账号登录并进入系统首页。</p>
+      <div class="shot"><img src="schoolbag-01.jpg" alt="ERP 系统首页" loading="lazy"/><div class="cap">ERP 系统首页</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="step-no">2</span><h3>进入“考勤管理”页面</h3></div>
+      <p class="step-desc">点击顶部导航栏中的“考勤管理”，进入考勤管理数据页面。</p>
+      <div class="shot"><img src="schoolbag-02.jpg" alt="考勤管理页面" loading="lazy"/><div class="cap">考勤管理页面</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="step-no">3</span><h3>打开“班级课次汇总”</h3></div>
+      <p class="step-desc">点击左侧“考勤查询”展开菜单，选择“班级课次汇总”。</p>
+      <div class="shot"><img src="schoolbag-03.jpg" alt="选择班级课次汇总并设置筛选条件" loading="lazy"/><div class="cap">选择班级课次汇总并设置筛选条件</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="step-no">4</span><h3>筛选教学区和开课时间</h3></div>
+      <p class="step-desc">在“教学区”选择本次要制作的校区，在“时间”中填写需要覆盖的开课起止日期，然后点击查询，确认下方已列出相关班级课次。</p>
+      <div class="note">请按实际校区和寒假开课时间筛选，避免因日期范围过短导致部分班级缺少教室、时间或教师信息。</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="step-no">5</span><h3>导出 Excel</h3></div>
+      <p class="step-desc">确认查询结果无误后，点击页面中的“导出”按钮，等待浏览器下载 Excel 文件。</p>
+      <div class="shot"><img src="schoolbag-04.jpg" alt="点击导出按钮" loading="lazy"/><div class="cap">点击导出按钮</div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="step-no">6</span><h3>确认班级信息表</h3></div>
+      <p class="step-desc">打开下载的表格，确认其中包含班号、班级名称、课次、教室、时间、教师等信息。该文件可直接上传，不需要手动筛选课次，工具会自动处理。</p>
+      <div class="shot"><img src="schoolbag-05.jpg" alt="导出的班级信息表示意" loading="lazy"/><div class="cap">导出的班级信息表示意</div></div>
     </div>
   </section>
 
-  <!-- ===== 章节3：模块2 班级信息 ===== -->
   <section class="chapter" id="ch3">
     <div class="chapter-head">
       <div class="chapter-num">3</div>
-      <div><h2>获取模块2《班级信息》</h2><div class="sub">在 ERP 的「班级课次汇总」中查询并导出</div></div>
+      <div><h2>上传文件并选择制作校区</h2><div class="sub">在左侧完成上传和校区选择，右侧查看处理结果</div></div>
     </div>
 
     <div class="step">
-      <div class="step-title"><span class="step-no">2</span><h3>登录 ERP 系统</h3></div>
-      <p class="step-desc">在浏览器打开 ERP 系统（erp.xdf.cn），使用账号登录，进入系统首页。</p>
-      <div class="shot"><img src="schoolbag-02.jpg" alt="ERP 系统首页" loading="lazy"></div>
+      <div class="step-title"><span class="step-no">7</span><h3>上传两个模块的文件</h3></div>
+      <p class="step-desc">打开“新生书包领取表制作”工具，在左侧“数据文件上传”区域分别上传《新生书包发放明细》和《班级信息》。上传成功后，卡片中会显示对应文件名；如需更换文件，可点击文件名右侧的删除按钮后重新上传。</p>
+      <div class="shot"><img src="schoolbag-06.jpg" alt="左侧为文件上传与校区选择，右侧为标题、操作和预览区域" loading="lazy"/><div class="cap">左侧为文件上传与校区选择，右侧为标题、操作和预览区域</div></div>
     </div>
 
     <div class="step">
-      <div class="step-title"><span class="step-no">3</span><h3>进入「考勤管理」页面</h3></div>
-      <p class="step-desc">点击顶部导航栏中的「考勤管理」，进入考勤管理的数据总览页面。</p>
-      <div class="shot"><img src="schoolbag-03.jpg" alt="考勤管理页面" loading="lazy"></div>
-    </div>
-
-    <div class="step">
-      <div class="step-title"><span class="step-no">4</span><h3>打开「班级课次汇总」并筛选</h3></div>
-      <p class="step-desc">点击左侧菜单「考勤查询」展开子项，选择「班级课次汇总」；然后在「教学区」选择需要制作的校区，在「时间」中填写开课的起止日期进行筛选，下方会列出该校区在时间范围内的班级课次。</p>
-      <div class="shot"><img src="schoolbag-04.jpg" alt="选择教学区与时间筛选" loading="lazy"></div>
-      <div class="note">示例为「一品天下校区」的筛选结果。请按实际校区与开课时间填写，确保要制作领取表的班级都被查询出来。</div>
-    </div>
-
-    <div class="step">
-      <div class="step-title"><span class="step-no">5</span><h3>点击「导出」下载 Excel</h3></div>
-      <p class="step-desc">确认查询结果无误后，点击页面中的「导出」按钮，浏览器会下载对应的 Excel 文件。</p>
-      <div class="shot"><img src="schoolbag-05.jpg" alt="点击导出按钮" loading="lazy"></div>
-    </div>
-
-    <div class="step">
-      <div class="step-title"><span class="step-no">6</span><h3>完成模块2《班级信息》</h3></div>
-      <p class="step-desc">打开刚下载的 Excel，里面包含校区、班级、课次、教室、时间等班级维度信息，这就是工具所需的模块 2《班级信息》，无需再做任何修改。</p>
-      <div class="shot"><img src="schoolbag-06.jpg" alt="导出的班级信息表" loading="lazy"></div>
+      <div class="step-title"><span class="step-no">8</span><h3>选择制作校区</h3></div>
+      <p class="step-desc">在左侧“制作校区”下拉框中选择本次需要生成的校区。校区选项来自发放明细中的“教学区”列。选择后，左侧会显示学员人数和班级数量，右侧统计卡也会同步更新。</p>
+      <div class="shot"><img src="schoolbag-07.jpg" alt="选择校区后查看统计并预览领取表" loading="lazy"/><div class="cap">选择校区后可查看统计并预览领取表（图中为模拟数据）</div></div>
+      <div class="note">如果校区下拉框为空，请先确认模块 1 是否上传并解析完成，再检查发放明细中是否存在“教学区”列，以及该列是否有当前校区名称。</div>
     </div>
   </section>
 
-  <!-- ===== 章节4：导入生成 ===== -->
   <section class="chapter" id="ch4">
     <div class="chapter-head">
       <div class="chapter-num">4</div>
-      <div><h2>导入工具并生成领取表</h2><div class="sub">3 份文件备齐后，回到网页工具完成最后一步</div></div>
+      <div><h2>预览核对并生成 Excel</h2><div class="sub">生成前可先切换预览、汇总和处理日志核对结果</div></div>
     </div>
 
     <div class="step">
-      <div class="step-title"><span class="step-no">7</span><h3>放入三个文件并筛选制作校区</h3></div>
-      <p class="step-desc">打开「自动制作新生书包领取表」工具，把模块 1～3 三个文件分别上传到对应的上传区，每个模块都会显示已上传的文件名；然后在「选择制作校区」中选择本次要制作的校区，页面会显示该校区的学员人数与班级数。</p>
-      <div class="shot"><img src="schoolbag-07.jpg" alt="选择制作校区" loading="lazy"><div class="cap">在「选择制作校区」中选择校区，并确认学员人数与班级数</div></div>
-      <div class="shot"><img src="schoolbag-08.jpg" alt="三个模块上传界面" loading="lazy"><div class="cap">三个模块分别上传对应文件，显示文件名即上传成功</div></div>
+      <div class="step-title"><span class="step-no">9</span><h3>确认表格抬头标题</h3></div>
+      <p class="step-desc">在右侧“表格抬头标题”中填写本次领取表标题，例如“XX校区新生书包领取表”。如果留空，生成时默认使用“新生书包领用表”。</p>
     </div>
 
     <div class="step">
-      <div class="step-title"><span class="step-no">8</span><h3>点击「生成并下载 Excel」</h3></div>
-      <p class="step-desc">确认三个文件均已上传、校区选择无误后，点击「生成并下载 Excel」按钮，工具会自动处理并下载新生书包领取表。</p>
-      <div class="shot"><img src="schoolbag-09.jpg" alt="点击生成并下载按钮" loading="lazy"></div>
-      <div class="shot"><img src="schoolbag-10.jpg" alt="生成的新生书包领取表（已脱敏）" loading="lazy"><div class="cap">生成的领取表按班号自动分 Sheet，含序号、班号、班级名称、学生姓名、学员编号等</div></div>
-      <div class="note">为保护学员隐私，本说明中的截图已对学员姓名与编号做脱敏处理，您实际生成的文件会显示真实信息，可正常使用。</div>
+      <div class="step-title"><span class="step-no">10</span><h3>切换预览、汇总和日志</h3></div>
+      <p class="step-desc">在“领取表预览”中可通过右上角班级下拉框切换班级，核对学员姓名、编号、备注和签字行；“生成汇总”用于查看各班人数与备注；“处理日志”用于查看解析、分组、生成和异常提示。</p>
+      <div class="note">预览按导出的 Excel 版式展示；实际文件中每个班号对应一个独立 Sheet。班级顺序按上课星期排列，同一天再按教室编号排序。</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="step-no">11</span><h3>点击“生成并下载 Excel”</h3></div>
+      <p class="step-desc">确认文件、校区和标题无误后，点击“生成并下载 Excel”。生成过程中可在“处理日志”中查看进度；完成后浏览器会自动下载文件，文件名为“新生书包领取表_校区_日期.xlsx”。</p>
+      <div class="shot"><img src="schoolbag-08.jpg" alt="生成的领取表按班号分 Sheet" loading="lazy"/><div class="cap">生成的领取表按班号分 Sheet（原说明截图已做信息脱敏）</div></div>
+      <div class="note">学员人数少于 18 人时，工具会保留空白数据行；超过 18 人时会自动扩展行。每个班级 Sheet 底部保留专员签字、日期、老师签字和日期位置。</div>
     </div>
   </section>
 
+  <section class="chapter" id="ch5">
+    <div class="chapter-head">
+      <div class="chapter-num">5</div>
+      <div><h2>生成后核对与常见提示</h2><div class="sub">下载后建议按以下项目快速检查</div></div>
+    </div>
+    <div class="check-card">
+      <h3>建议重点核对以下内容</h3>
+      <ul class="check-list">
+        <li>右侧“本次学员”“生成班级 Sheet”数量是否与本次发放范围一致。</li>
+        <li>班级预览中的班号、班级名称、学生姓名和学员编号是否正确。</li>
+        <li>已匹配班级的备注是否显示为“教室-上课时间-授课教师”。</li>
+        <li>生成汇总中是否存在“未匹配到班级信息”的班级；如有，检查 ERP 导出时间范围、班号格式以及班级信息是否缺失。</li>
+        <li>下载的 Excel 是否按班号生成独立 Sheet，签字行和空白行是否完整。</li>
+      </ul>
+    </div>
+    <div class="note">未匹配到班级信息时，工具仍会生成该班级领取表，但表内备注列留空，生成汇总中会标注“未匹配到班级信息”。补齐或重新导出班级信息后，可重新上传并生成。</div>
+    <p class="plain-tip">如需要清空当前文件、校区、标题和预览结果，可点击“清空重置”，页面会恢复到初始状态。</p>
+  </section>
+
   <footer>
-    自动制作新生书包领取表 · 图文使用说明<br>
-    如操作中遇到问题，可对照本说明检查 3 份文件是否齐全、筛选条件与校区选择是否正确。
+    新生书包领取表制作 · 图文使用说明
   </footer>
 </div>
 
-<!-- ===== 图片放大 Lightbox ===== -->
 <div class="lightbox" id="lightbox">
-  <button class="close" id="lbClose" aria-label="关闭">&times;</button>
-  <img id="lbImg" src="" alt="放大查看">
+  <button aria-label="关闭" class="close" id="lbClose">×</button>
+  <img alt="放大查看" id="lbImg" src=""/>
 </div>
 
 <script>
